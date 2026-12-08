@@ -1,0 +1,1408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>New Zealand National Party | Building a Stronger Future</title>
+
+    <meta name="description" content="The New Zealand National Party. Leadership, policies, news and information about our party.">
+
+    <style>
+        /* =====================================
+           NATIONAL PARTY WEBSITE
+           Main Stylesheet
+        ===================================== */
+
+        :root {
+            --national-blue: #00569d;
+            --national-dark: #00345f;
+            --national-light: #eaf3fa;
+            --white: #ffffff;
+            --black: #171717;
+            --grey: #666666;
+            --light-grey: #f5f6f7;
+            --border: #e4e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--black);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 0 30px;
+        }
+
+        /* =====================================
+           TOP BAR
+        ===================================== */
+
+        .topbar {
+            background: var(--national-dark);
+            color: white;
+            font-size: 12px;
+            padding: 8px 0;
+        }
+
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar a {
+            color: white;
+            margin-left: 18px;
+            opacity: 0.9;
+        }
+
+        .topbar a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* =====================================
+           HEADER / NAVIGATION
+        ===================================== */
+
+        header {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        }
+
+        .header-inner {
+            height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand img {
+            width: 155px;
+            height: 72px;
+            object-fit: contain;
+        }
+
+        .brand-divider {
+            height: 42px;
+            width: 1px;
+            background: #dddddd;
+        }
+
+        .brand-text {
+            font-size: 12px;
+            line-height: 1.3;
+            color: #555;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #242424;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--national-blue);
+        }
+
+        .nav-button {
+            background: var(--national-blue);
+            color: white !important;
+            padding: 13px 22px;
+            border-radius: 3px;
+        }
+
+        .nav-button:hover {
+            background: var(--national-dark);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--national-blue);
+        }
+
+        /* =====================================
+           HERO SECTION
+        ===================================== */
+
+        .hero {
+            min-height: 610px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            color: white;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,35,68,0.95) 0%,
+                    rgba(0,50,92,0.83) 48%,
+                    rgba(0,30,55,0.18) 100%
+                ),
+                url('images/jim-bolger-hero.jpg');
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 1250px;
+            width: 100%;
+            margin: auto;
+            padding: 90px 30px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border-left: 4px solid white;
+            padding: 8px 15px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 6vw, 76px);
+            line-height: 1.04;
+            font-weight: 800;
+            max-width: 720px;
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 560px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 15px 27px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            border-radius: 3px;
+            transition: 0.2s;
+        }
+
+        .button-white {
+            background: white;
+            color: var(--national-blue);
+        }
+
+        .button-white:hover {
+            background: #e8e8e8;
+        }
+
+        .button-outline {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .button-outline:hover {
+            background: white;
+            color: var(--national-blue);
+        }
+
+        /* =====================================
+           INTRODUCTION BAR
+        ===================================== */
+
+        .intro-bar {
+            background: var(--national-blue);
+            color: white;
+            padding: 25px 0;
+        }
+
+        .intro-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .intro-inner h2 {
+            font-size: 21px;
+        }
+
+        .intro-inner p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .intro-inner a {
+            border: 1px solid white;
+            padding: 11px 20px;
+            white-space: nowrap;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* =====================================
+           GENERAL SECTIONS
+        ===================================== */
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 45px;
+        }
+
+        .section-heading .eyebrow {
+            color: var(--national-blue);
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            font-size: 40px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: var(--grey);
+            max-width: 650px;
+            font-size: 16px;
+        }
+
+        /* =====================================
+           LEADER SECTION
+        ===================================== */
+
+        .leader-section {
+            background: var(--light-grey);
+        }
+
+        .leader-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .leader-image {
+            height: 490px;
+            background: #d8e1e9;
+            overflow: hidden;
+        }
+
+        .leader-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .leader-content h2 {
+            font-size: 43px;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .leader-role {
+            color: var(--national-blue);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+
+        .leader-content p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .leader-content .button {
+            margin-top: 10px;
+            background: var(--national-blue);
+            color: white;
+        }
+
+        .leader-content .button:hover {
+            background: var(--national-dark);
+        }
+
+        /* =====================================
+           VISION SECTION
+        ===================================== */
+
+        .vision-section {
+            text-align: center;
+            background: white;
+        }
+
+        .vision-section .section-heading {
+            margin: 0 auto 50px;
+            max-width: 750px;
+        }
+
+        .vision-section .section-heading p {
+            margin: auto;
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .vision-card {
+            padding: 40px 30px;
+            background: var(--light-grey);
+            border-bottom: 4px solid var(--national-blue);
+            text-align: left;
+            transition: 0.25s;
+        }
+
+        .vision-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .vision-icon {
+            font-size: 34px;
+            color: var(--national-blue);
+            margin-bottom: 20px;
+        }
+
+        .vision-card h3 {
+            font-size: 21px;
+            margin-bottom: 13px;
+        }
+
+        .vision-card p {
+            color: var(--grey);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .vision-card a {
+            color: var(--national-blue);
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* =====================================
+           POLICY SECTION
+        ===================================== */
+
+        .policy-section {
+            background: var(--national-dark);
+            color: white;
+        }
+
+        .policy-section .section-heading .eyebrow {
+            color: #8fc9ff;
+        }
+
+        .policy-section .section-heading p {
+            color: rgba(255,255,255,0.75);
+        }
+
+        .policy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .policy-card {
+            background: white;
+            color: var(--black);
+            padding: 35px;
+            min-height: 230px;
+            border-radius: 3px;
+        }
+
+        .policy-number {
+            color: var(--national-blue);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .policy-card h3 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .policy-card p {
+            color: var(--grey);
+            font-size: 14px;
+        }
+
+        /* =====================================
+           NEWS SECTION
+        ===================================== */
+
+        .news-section {
+            background: var(--light-grey);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .news-card {
+            background: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            transition: 0.2s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .news-image {
+            height: 220px;
+            background: #d5e1eb;
+            overflow: hidden;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 27px;
+        }
+
+        .news-date {
+            font-size: 11px;
+            color: var(--national-blue);
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .news-content h3 {
+            font-size: 20px;
+            line-height: 1.35;
+            margin-bottom: 13px;
+        }
+
+        .news-content p {
+            color: var(--grey);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .news-content a {
+            color: var(--national-blue);
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* =====================================
+           GET INVOLVED
+        ===================================== */
+
+        .involved-section {
+            background:
+                linear-gradient(rgba(0,49,88,0.94), rgba(0,49,88,0.94)),
+                url('images/nz-landscape.jpg');
+
+            background-position: center;
+            background-size: cover;
+            text-align: center;
+            color: white;
+        }
+
+        .involved-section h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .involved-section p {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        footer {
+            background: #111d29;
+            color: white;
+            padding: 65px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 45px;
+            margin-bottom: 55px;
+        }
+
+        .footer-brand img {
+            width: 175px;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            color: #b7c0ca;
+            font-size: 13px;
+            max-width: 330px;
+        }
+
+        .footer-column h4 {
+            font-size: 13px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #b7c0ca;
+            font-size: 13px;
+            margin-bottom: 11px;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34414e;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            color: #aeb9c4;
+            font-size: 12px;
+        }
+
+        /* =====================================
+           RESPONSIVE DESIGN
+        ===================================== */
+
+        @media (max-width: 950px) {
+
+            nav {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .brand img {
+                width: 125px;
+            }
+
+            .leader-grid {
+                gap: 35px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 750px) {
+
+            .topbar {
+                display: none;
+            }
+
+            .header-inner {
+                height: 75px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 25px 20px;
+                display: none;
+                box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                padding: 14px 0;
+                border-bottom: 1px solid var(--border);
+                font-size: 13px;
+            }
+
+            nav .nav-button {
+                text-align: center;
+                margin-top: 15px;
+                padding: 13px;
+            }
+
+            .brand-text,
+            .brand-divider {
+                display: none;
+            }
+
+            .hero {
+                min-height: 540px;
+                background-position: 65% center;
+            }
+
+            .hero-content {
+                padding: 75px 25px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .intro-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .leader-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .leader-image {
+                height: 370px;
+            }
+
+            .vision-grid,
+            .policy-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 33px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .involved-section h2 {
+                font-size: 34px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <div>NEW ZEALAND NATIONAL PARTY</div>
+
+            <div>
+                <a href="#news">News</a>
+                <a href="#involved">Contact</a>
+                <a href="#involved">Get Involved</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="container header-inner">
+
+            <a href="#" class="brand">
+                <img src="images/national-blue.png" alt="National Party logo">
+
+                <div class="brand-divider"></div>
+
+                <div class="brand-text">
+                    New Zealand<br>
+                    National Party
+                </div>
+            </a>
+
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <nav id="navigation">
+
+                <a href="#">Home</a>
+                <a href="#leader">Our Leader</a>
+                <a href="#vision">Our Party</a>
+                <a href="#policies">Policies</a>
+                <a href="#news">News</a>
+
+                <a href="#involved" class="nav-button">
+                    Get Involved
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                New Zealand National Party
+            </div>
+
+            <h1>
+                Building a Stronger Future for New Zealand.
+            </h1>
+
+            <p>
+                Leadership, opportunity and a vision for the future
+                of our country. Discover the National Party, our
+                leadership and our direction for New Zealand.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#vision" class="button button-white">
+                    Discover Our Party
+                </a>
+
+                <a href="#leader" class="button button-outline">
+                    Meet Jim Bolger
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION BAR -->
+
+    <div class="intro-bar">
+
+        <div class="container intro-inner">
+
+            <div>
+                <h2>New Zealand's National Party</h2>
+
+                <p>
+                    Leadership and a vision for the nation's future.
+                </p>
+            </div>
+
+            <a href="#policies">
+                Explore Our Priorities →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- LEADER -->
+
+    <section class="leader-section" id="leader">
+
+        <div class="container leader-grid">
+
+            <div class="leader-image">
+
+                <img
+                    src="images/jim-bolger.jpg"
+                    alt="Jim Bolger, Leader of the National Party"
+                >
+
+            </div>
+
+            <div class="leader-content">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">
+                        Party Leadership
+                    </div>
+
+                    <h2>
+                        Meet Our Leader.
+                    </h2>
+
+                </div>
+
+                <div class="leader-role">
+                    Rt Hon Jim Bolger
+                    <br>
+                    Leader of the National Party
+                </div>
+
+                <p>
+                    Jim Bolger leads the New Zealand National Party,
+                    bringing his experience in public service and
+                    parliamentary leadership to the party.
+                </p>
+
+                <p>
+                    As leader, he represents the party's direction,
+                    oversees its parliamentary team and provides
+                    leadership on the issues facing New Zealand.
+                </p>
+
+                <a href="#" class="button">
+                    Read His Biography →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PARTY VISION -->
+
+    <section class="vision-section" id="vision">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="eyebrow">
+                    Who We Are
+                </div>
+
+                <h2>
+                    A Party With a Vision.
+                </h2>
+
+                <p>
+                    Learn about the National Party, its values,
+                    organisation and aspirations for New Zealand.
+                </p>
+
+            </div>
+
+
+            <div class="vision-grid">
+
+                <div class="vision-card">
+
+                    <div class="vision-icon">◈</div>
+
+                    <h3>Our Values</h3>
+
+                    <p>
+                        Discover the principles and beliefs that
+                        underpin the National Party and its approach
+                        to government.
+                    </p>
+
+                    <a href="#">Explore Our Values →</a>
+
+                </div>
+
+
+                <div class="vision-card">
+
+                    <div class="vision-icon">♙</div>
+
+                    <h3>Our Team</h3>
+
+                    <p>
+                        Meet the parliamentary team, party leadership
+                        and people who make up the National Party.
+                    </p>
+
+                    <a href="#">Meet Our Team →</a>
+
+                </div>
+
+
+                <div class="vision-card">
+
+                    <div class="vision-icon">⌂</div>
+
+                    <h3>Our Organisation</h3>
+
+                    <p>
+                        Learn about our electorate organisations,
+                        regional structures and party membership.
+                    </p>
+
+                    <a href="#">Our Organisation →</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- POLICIES -->
+
+    <section class="policy-section" id="policies">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="eyebrow">
+                    Policy & Direction
+                </div>
+
+                <h2>
+                    Our Priorities.
+                </h2>
+
+                <p>
+                    Explore the policy areas that shape the National
+                    Party's vision and approach to New Zealand.
+                </p>
+
+            </div>
+
+
+            <div class="policy-grid">
+
+                <div class="policy-card">
+
+                    <div class="policy-number">01 / ECONOMY</div>
+
+                    <h3>Economic Development</h3>
+
+                    <p>
+                        Our approach to economic policy, productivity,
+                        business and the future of New Zealand's economy.
+                    </p>
+
+                </div>
+
+
+                <div class="policy-card">
+
+                    <div class="policy-number">02 / EDUCATION</div>
+
+                    <h3>Education & Opportunity</h3>
+
+                    <p>
+                        Our priorities for education, skills development
+                        and creating opportunities for future generations.
+                    </p>
+
+                </div>
+
+
+                <div class="policy-card">
+
+                    <div class="policy-number">03 / GOVERNMENT</div>
+
+                    <h3>Public Services</h3>
+
+                    <p>
+                        Our approach to public administration,
+                        government services and national institutions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEWS -->
+
+    <section class="news-section" id="news">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="eyebrow">
+                    Latest Updates
+                </div>
+
+                <h2>
+                    Latest News.
+                </h2>
+
+                <p>
+                    News, announcements and updates from the
+                    New Zealand National Party.
+                </p>
+
+            </div>
+
+
+            <div class="news-grid">
+
+
+                <article class="news-card">
+
+                    <div class="news-image">
+
+                        <img
+                            src="images/news-1.jpg"
+                            alt="National Party announcement"
+                        >
+
+                    </div>
+
+                    <div class="news-content">
+
+                        <div class="news-date">
+                            Party News
+                        </div>
+
+                        <h3>
+                            The National Party's Vision for New Zealand
+                        </h3>
+
+                        <p>
+                            Discover the party's latest announcements
+                            and direction for the future.
+                        </p>
+
+                        <a href="#">Read More →</a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="news-card">
+
+                    <div class="news-image">
+
+                        <img
+                            src="images/news-2.jpg"
+                            alt="National Party leadership"
+                        >
+
+                    </div>
+
+                    <div class="news-content">
+
+                        <div class="news-date">
+                            Leadership
+                        </div>
+
+                        <h3>
+                            Jim Bolger and the National Party
+                        </h3>
+
+                        <p>
+                            News and updates from the National Party's
+                            leadership and parliamentary team.
+                        </p>
+
+                        <a href="#">Read More →</a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="news-card">
+
+                    <div class="news-image">
+
+                        <img
+                            src="images/news-3.jpg"
+                            alt="National Party members"
+                        >
+
+                    </div>
+
+                    <div class="news-content">
+
+                        <div class="news-date">
+                            Party Organisation
+                        </div>
+
+                        <h3>
+                            Get Involved With Your Local Party
+                        </h3>
+
+                        <p>
+                            Find out more about the party's regional
+                            and electorate organisations.
+                        </p>
+
+                        <a href="#">Read More →</a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GET INVOLVED -->
+
+    <section class="involved-section" id="involved">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="eyebrow" style="color:#a9d5ff;">
+                    National Party
+                </div>
+
+                <h2>
+                    Be Part of the Future.
+                </h2>
+
+                <p>
+                    Learn more about the National Party, its people
+                    and the opportunities to become involved in
+                    the organisation.
+                </p>
+
+            </div>
+
+            <a href="#" class="button button-white">
+                Find Out More →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+
+                    <img
+                        src="images/national-white.png"
+                        alt="National Party"
+                    >
+
+                    <p>
+                        New Zealand National Party.
+                        Leadership, organisation and a vision
+                        for the future of New Zealand.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>The Party</h4>
+
+                    <a href="#vision">About Us</a>
+                    <a href="#leader">Our Leader</a>
+                    <a href="#vision">Our Team</a>
+                    <a href="#vision">Organisation</a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Information</h4>
+
+                    <a href="#policies">Policies</a>
+                    <a href="#news">Latest News</a>
+                    <a href="#involved">Contact</a>
+                    <a href="#involved">Membership</a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Connect</h4>
+
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">YouTube</a>
+                    <a href="#">X / Twitter</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <div>
+                    © National Party Website Concept.
+                    All rights reserved.
+                </div>
+
+                <div>
+                    New Zealand
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function toggleMenu() {
+
+            const navigation = document.getElementById("navigation");
+
+            navigation.classList.toggle("active");
+
+        }
+
+        // Close mobile navigation after selecting a link
+
+        document.querySelectorAll("#navigation a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                document.getElementById("navigation")
+                    .classList.remove("active");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
