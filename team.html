@@ -2,1149 +2,1882 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Team | New Zealand National Party</title>
-
-<style>
-:root {
-    --blue: #00569d;
-    --dark: #00345f;
-    --navy: #09243d;
-    --light: #f2f6fa;
-    --text: #17212b;
-    --grey: #697887;
-    --white: #ffffff;
-    --border: #e1e7ed;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--text);
-    line-height: 1.6;
-}
-
-a { text-decoration: none; color: inherit; }
-
-.container {
-    max-width: 1250px;
-    margin: auto;
-    padding: 0 30px;
-}
-
-/* TOP BAR */
-
-.topbar {
-    background: var(--dark);
-    color: white;
-    font-size: 12px;
-    padding: 8px 0;
-}
-
-.topbar-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.topbar a { margin-left: 20px; }
-
-/* HEADER */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: white;
-    box-shadow: 0 2px 12px rgba(0,0,0,.07);
-}
-
-.header-inner {
-    height: 92px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.brand img {
-    width: 155px;
-    height: 72px;
-    object-fit: contain;
-}
-
-.brand-divider {
-    height: 42px;
-    width: 1px;
-    background: #ddd;
-}
-
-.brand-text {
-    font-size: 12px;
-    font-weight: bold;
-    line-height: 1.3;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #555;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-nav a {
-    font-size: 13px;
-    font-weight: bold;
-    text-transform: uppercase;
-}
-
-nav a:hover,
-nav a.active { color: var(--blue); }
-
-.nav-button {
-    background: var(--blue);
-    color: white;
-    padding: 13px 21px;
-    border-radius: 3px;
-}
-
-.nav-button:hover {
-    background: var(--dark);
-    color: white;
-}
-
-.menu-toggle {
-    display: none;
-    border: none;
-    background: none;
-    color: var(--blue);
-    font-size: 28px;
-    cursor: pointer;
-}
-
-/* PAGE HERO */
-
-.page-hero {
-    background:
-        linear-gradient(90deg, rgba(0,35,67,.94), rgba(0,50,90,.65)),
-        url("images/jim-bolger-hero.jpg");
-
-    background-size: cover;
-    background-position: center 35%;
-    color: white;
-    padding: 100px 0 105px;
-}
-
-.hero-label {
-    color: #a9d7ff;
-    font-size: 12px;
-    letter-spacing: 2px;
-    font-weight: bold;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-}
-
-.page-hero h1 {
-    font-size: clamp(42px, 6vw, 65px);
-    line-height: 1.1;
-    letter-spacing: -2px;
-    margin-bottom: 20px;
-}
-
-.page-hero p {
-    font-size: 17px;
-    max-width: 620px;
-    color: rgba(255,255,255,.85);
-}
-
-/* PAGE NAVIGATION */
-
-.page-nav {
-    background: white;
-    border-bottom: 1px solid var(--border);
-}
-
-.page-nav-inner {
-    display: flex;
-    gap: 35px;
-    padding-top: 19px;
-    padding-bottom: 19px;
-}
-
-.page-nav a {
-    font-size: 12px;
-    font-weight: bold;
-    text-transform: uppercase;
-    color: var(--blue);
-}
-
-.page-nav a:hover { text-decoration: underline; }
-
-/* SECTION HEADINGS */
-
-section { padding: 80px 0; }
-
-.eyebrow {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-}
-
-.section-heading {
-    font-size: 39px;
-    line-height: 1.2;
-    letter-spacing: -1px;
-    margin-bottom: 15px;
-}
-
-.section-description {
-    max-width: 680px;
-    color: var(--grey);
-    font-size: 15px;
-}
-
-.section-line {
-    width: 55px;
-    height: 4px;
-    background: var(--blue);
-    margin-top: 22px;
-}
-
-/* LEADER FEATURE */
-
-.leader-section { background: var(--light); }
-
-.leader-feature {
-    display: grid;
-    grid-template-columns: 380px 1fr;
-    gap: 55px;
-    align-items: center;
-    margin-top: 45px;
-}
-
-.leader-photo {
-    height: 430px;
-    overflow: hidden;
-    background: #dce8f2;
-}
-
-.leader-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
-}
-
-.leader-information h2 {
-    font-size: 38px;
-    line-height: 1.2;
-    margin-bottom: 10px;
-}
-
-.leader-position {
-    display: inline-block;
-    background: var(--blue);
-    color: white;
-    font-size: 11px;
-    font-weight: bold;
-    padding: 7px 12px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-}
-
-.leader-information p {
-    color: var(--grey);
-    font-size: 15px;
-    max-width: 620px;
-    margin-bottom: 15px;
-}
-
-.leader-information .electorate {
-    color: var(--blue);
-    font-weight: bold;
-    font-size: 13px;
-    margin-top: 20px;
-}
-
-/* CAUCUS SECTION */
-
-.caucus-section { background: white; }
-
-.directory-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 25px;
-    margin-bottom: 35px;
-}
-
-.member-count {
-    background: var(--light);
-    padding: 12px 18px;
-    color: var(--blue);
-    font-weight: bold;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-.member-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 25px;
-}
-
-/* MEMBER CARDS */
-
-.member-card {
-    background: white;
-    border: 1px solid var(--border);
-    transition: .25s;
-    overflow: hidden;
-}
-
-.member-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,.09);
-    border-color: #b9d3e8;
-}
-
-.member-photo {
-    height: 265px;
-    background: linear-gradient(135deg, #dceaf5, #a9c7df);
-    overflow: hidden;
-    position: relative;
-}
-
-.member-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
-    display: block;
-}
-
-.initials {
-    height: 100%;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 55px;
-    font-weight: bold;
-    color: rgba(0,54,98,.6);
-}
-
-.member-details {
-    padding: 21px 20px 23px;
-    border-top: 3px solid var(--blue);
-}
-
-.member-name {
-    font-size: 18px;
-    line-height: 1.3;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
-
-.member-role {
-    color: var(--blue);
-    font-size: 10px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: .7px;
-    margin-bottom: 12px;
-}
-
-.member-electorate {
-    font-size: 12px;
-    color: var(--grey);
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-}
-
-.member-electorate strong {
-    color: var(--text);
-}
-
-/* CANDIDATES */
-
-.candidates-section { background: var(--light); }
-
-.candidate-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 25px;
-    margin-top: 40px;
-}
-
-.candidate-card {
-    background: white;
-    border: 1px solid var(--border);
-    overflow: hidden;
-}
-
-.candidate-photo {
-    height: 265px;
-    background: linear-gradient(135deg, #dceaf5, #a9c7df);
-}
-
-.candidate-photo .initials {
-    font-size: 55px;
-}
-
-.candidate-details {
-    padding: 22px;
-    border-top: 3px solid var(--blue);
-}
-
-.candidate-details h3 {
-    font-size: 19px;
-    margin-bottom: 7px;
-}
-
-.candidate-details .role {
-    color: var(--blue);
-    font-size: 10px;
-    font-weight: bold;
-    text-transform: uppercase;
-    margin-bottom: 13px;
-}
-
-.candidate-details p {
-    font-size: 12px;
-    color: var(--grey);
-}
-
-/* FOOTER */
-
-footer {
-    background: #111d29;
-    color: white;
-    padding: 55px 0 25px;
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 40px;
-    margin-bottom: 45px;
-}
-
-.footer-brand img {
-    width: 175px;
-    margin-bottom: 18px;
-}
-
-.footer-brand p {
-    font-size: 13px;
-    color: #b7c0ca;
-    max-width: 320px;
-}
-
-.footer-column h4 {
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-}
-
-.footer-column a {
-    display: block;
-    font-size: 13px;
-    color: #b7c0ca;
-    margin-bottom: 11px;
-}
-
-.footer-column a:hover { color: white; }
-
-.footer-bottom {
-    border-top: 1px solid #34414e;
-    padding-top: 23px;
-    display: flex;
-    justify-content: space-between;
-    color: #aeb9c4;
-    font-size: 12px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 1050px) {
-    .member-grid { grid-template-columns: repeat(3, 1fr); }
-    nav { gap: 13px; }
-    nav a { font-size: 11px; }
-}
-
-@media(max-width: 750px) {
-
-    .topbar { display: none; }
-
-    .header-inner { height: 75px; }
-
-    .brand img { width: 130px; }
-
-    .brand-divider, .brand-text { display: none; }
-
-    .menu-toggle { display: block; }
-
-    nav {
-        display: none;
-        position: absolute;
-        top: 75px;
-        left: 0;
-        width: 100%;
-        background: white;
-        padding: 15px 25px 25px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        box-shadow: 0 8px 12px rgba(0,0,0,.1);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#003b71">
+  <title>Our Team | New Zealand National Party</title>
+  <meta name="description" content="Meet the National Party parliamentary team, Cabinet, caucus and candidates.">
+
+  <style>
+    :root {
+      --navy: #003b71;
+      --blue: #005596;
+      --bright-blue: #0876bd;
+      --pale-blue: #eaf3fa;
+      --light-blue: #f3f7fb;
+      --white: #ffffff;
+      --ink: #15283b;
+      --muted: #647487;
+      --border: #dce5ed;
+      --gold: #c6a45a;
+      --shadow: 0 12px 35px rgba(0, 35, 70, .09);
     }
 
-    nav.active { display: flex; }
-
-    nav a {
-        padding: 13px 0;
-        border-bottom: 1px solid var(--border);
-        font-size: 13px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    nav .nav-button {
-        text-align: center;
-        margin-top: 12px;
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
     }
 
-    .page-hero { padding: 75px 0; }
-
-    .page-nav-inner {
-        gap: 20px;
-        flex-wrap: wrap;
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #f6f8fb;
+      line-height: 1.6;
     }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 15px rgba(0, 35, 70, .05);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 5%;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 175px;
+      max-height: 53px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      color: #34485c;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--bright-blue);
+    }
+
+    .nav-cta {
+      background: var(--navy);
+      color: white !important;
+      padding: 12px 20px;
+      border-radius: 4px;
+    }
+
+    .nav-cta:hover {
+      background: var(--bright-blue);
+    }
+
+    .mobile-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(110deg, rgba(0, 37, 75, .98), rgba(0, 67, 120, .94)),
+        url("images/nz-landscape.jpg") center/cover;
+      color: white;
+      padding: 76px 5% 82px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 50%;
+      right: -110px;
+      top: -190px;
+      box-shadow: 0 0 0 55px rgba(255,255,255,.025),
+                  0 0 0 110px rgba(255,255,255,.02);
+    }
+
+    .hero-inner {
+      max-width: 1300px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      font-weight: 700;
+      font-size: 12px;
+      color: #9bd5ff;
+      margin-bottom: 17px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      max-width: 800px;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      max-width: 660px;
+      color: #d8e8f5;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .hero-tag {
+      padding: 9px 15px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 3px;
+      background: rgba(255,255,255,.08);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    /* PAGE LAYOUT */
+
+    .page-container {
+      max-width: 1300px;
+      margin: auto;
+      padding: 55px 5% 90px;
+    }
+
+    .section-heading {
+      margin-bottom: 25px;
+    }
+
+    .section-heading .eyebrow {
+      color: var(--bright-blue);
+      margin-bottom: 9px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.2;
+      letter-spacing: -.8px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 700px;
+      margin-top: 12px;
+      font-size: 15px;
+    }
+
+    /* LEADER FEATURE */
 
     .leader-feature {
-        grid-template-columns: 1fr;
-        gap: 30px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 70px;
     }
 
-    .leader-photo { height: 400px; }
-
-    .member-grid { grid-template-columns: repeat(2, 1fr); }
-
-    .candidate-grid { grid-template-columns: repeat(2, 1fr); }
-
-    .directory-header {
-        align-items: flex-start;
-        flex-direction: column;
+    .leader-photo {
+      min-height: 370px;
+      background: linear-gradient(145deg, #dce9f4, #9bb8d0);
+      position: relative;
+      overflow: hidden;
     }
 
-    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    .leader-photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 370px;
+      object-fit: cover;
+      object-position: center top;
+    }
 
-    section { padding: 60px 0; }
-}
+    .leader-photo .photo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      min-height: 370px;
+      align-items: center;
+      justify-content: center;
+      font-size: 90px;
+      font-weight: 800;
+      color: var(--navy);
+    }
 
-@media(max-width: 480px) {
-    .member-grid, .candidate-grid { grid-template-columns: 1fr; }
+    .leader-content {
+      padding: 42px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
 
-    .member-photo, .candidate-photo { height: 320px; }
+    .leader-label {
+      color: var(--bright-blue);
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 13px;
+    }
 
-    .footer-grid { grid-template-columns: 1fr; }
+    .leader-content h2 {
+      font-size: 36px;
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+
+    .leader-honours {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .leader-content > p {
+      color: #526477;
+      max-width: 690px;
+      font-size: 15px;
+      margin-bottom: 23px;
+    }
+
+    .leader-roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .role-chip {
+      background: var(--pale-blue);
+      color: var(--navy);
+      padding: 8px 11px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+
+    /* STATISTICS */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 65px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 23px;
+      text-align: center;
+    }
+
+    .stat-number {
+      color: var(--navy);
+      font-size: 35px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .stat-label {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: .8px;
+    }
+
+    /* DIRECTORY CONTROLS */
+
+    .directory {
+      margin-top: 10px;
+    }
+
+    .directory-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+
+    .result-count {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-bottom: 6px;
+    }
+
+    .search-area {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 18px rgba(0, 35, 70, .035);
+    }
+
+    .search-label {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-box {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 51px;
+      border: 1px solid #cbd8e4;
+      border-radius: 4px;
+      padding: 0 17px 0 46px;
+      color: var(--ink);
+      background: #fbfdff;
+      outline: none;
+      font-size: 14px;
+      transition: border .2s, box-shadow .2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--bright-blue);
+      box-shadow: 0 0 0 3px rgba(8,118,189,.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 13px;
+      font-size: 20px;
+      color: #71869a;
+    }
+
+    .clear-btn {
+      background: var(--navy);
+      color: white;
+      border: 0;
+      border-radius: 4px;
+      padding: 0 20px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      transition: background .2s;
+    }
+
+    .clear-btn:hover {
+      background: var(--bright-blue);
+    }
+
+    .search-hint {
+      color: #8492a1;
+      font-size: 11px;
+      margin-top: 9px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: white;
+      color: #526477;
+      padding: 10px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      transition: all .2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    /* MEMBER CARDS */
+
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .member-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 35, 70, .035);
+      transition: transform .2s, box-shadow .2s;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .member-top {
+      display: flex;
+      gap: 15px;
+      padding: 20px 18px 17px;
+      border-bottom: 1px solid #edf1f5;
+      min-height: 132px;
+    }
+
+    .member-photo {
+      width: 88px;
+      height: 100px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #e1edf6, #c0d5e7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .member-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .member-info {
+      min-width: 0;
+      padding-top: 3px;
+    }
+
+    .member-info h3 {
+      color: var(--navy);
+      font-size: 17px;
+      line-height: 1.3;
+      margin-bottom: 5px;
+    }
+
+    .honours {
+      font-size: 10px;
+      font-weight: 700;
+      color: #778697;
+      line-height: 1.5;
+      margin-bottom: 9px;
+    }
+
+    .member-electorate {
+      font-size: 12px;
+      color: #617286;
+    }
+
+    .member-electorate strong {
+      color: #30465a;
+    }
+
+    .member-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 9px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 7px;
+      border-radius: 3px;
+      background: #eaf3fa;
+      color: var(--navy);
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .35px;
+    }
+
+    .tag.leadership {
+      background: #fff5df;
+      color: #88611c;
+    }
+
+    .tag.whip {
+      background: #e9efff;
+      color: #294f98;
+    }
+
+    .tag.candidate {
+      background: #e8f4ec;
+      color: #267043;
+    }
+
+    .member-body {
+      padding: 18px;
+      flex: 1;
+    }
+
+    .member-role {
+      color: var(--bright-blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .65px;
+      margin-bottom: 13px;
+    }
+
+    .portfolio-title {
+      color: #34485c;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 8px;
+    }
+
+    .portfolio-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .portfolio-list li {
+      position: relative;
+      padding-left: 14px;
+      color: #536477;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .portfolio-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      background: var(--bright-blue);
+      border-radius: 50%;
+    }
+
+    .no-portfolio {
+      color: #8593a2;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .member-footer {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-top: 1px solid #edf1f5;
+      color: #7a8998;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: white;
+      border: 1px dashed #c8d5e1;
+      padding: 55px 20px;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    /* CANDIDATES */
+
+    .candidate-section {
+      margin-top: 85px;
+      padding-top: 55px;
+      border-top: 1px solid var(--border);
+    }
+
+    .candidate-intro {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 700px;
+      margin-top: 10px;
+      margin-bottom: 25px;
+    }
+
+    .candidate-card {
+      max-width: 420px;
+      border-top: 4px solid #27734c;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      background: #002b53;
+      color: white;
+      padding: 55px 5% 25px;
+    }
+
+    .footer-inner {
+      max-width: 1300px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 50px;
+      padding-bottom: 40px;
+    }
+
+    .footer-logo {
+      width: 190px;
+      max-height: 65px;
+      object-fit: contain;
+      object-position: left center;
+      margin-bottom: 18px;
+    }
+
+    .footer-about p {
+      color: #bdcede;
+      max-width: 380px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .footer-column h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      margin-bottom: 17px;
+      color: #9bd5ff;
+    }
+
+    .footer-column a {
+      display: block;
+      color: #d1dfeb;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .footer-column a:hover {
+      color: white;
+    }
 
     .footer-bottom {
-        flex-direction: column;
-        gap: 10px;
+      max-width: 1300px;
+      margin: auto;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      color: #91a9be;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
     }
 
-    .section-heading { font-size: 32px; }
+    /* RESPONSIVE */
 
-    .leader-information h2 { font-size: 32px; }
-}
-</style>
+    @media (max-width: 1000px) {
+      .member-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        gap: 17px;
+      }
+
+      .leader-feature {
+        grid-template-columns: 280px 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-container {
+        height: 70px;
+      }
+
+      .brand img {
+        width: 145px;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 70px;
+        background: white;
+        padding: 20px 5% 25px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 10px 20px rgba(0,0,0,.08);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 19px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 58px 6%;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .page-container {
+        padding: 42px 5% 65px;
+      }
+
+      .leader-feature {
+        grid-template-columns: 1fr;
+      }
+
+      .leader-photo,
+      .leader-photo img,
+      .leader-photo .photo-fallback {
+        min-height: 290px;
+        max-height: 340px;
+      }
+
+      .leader-content {
+        padding: 28px;
+      }
+
+      .leader-content h2 {
+        font-size: 29px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .directory-top {
+        display: block;
+      }
+
+      .result-count {
+        margin-top: 10px;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+      }
+
+      .footer-about {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .member-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .member-top {
+        min-height: 125px;
+      }
+
+      .search-row {
+        flex-direction: column;
+      }
+
+      .search-box input {
+        height: 48px;
+      }
+
+      .clear-btn {
+        height: 44px;
+      }
+
+      .filter-tabs {
+        gap: 6px;
+      }
+
+      .filter-btn {
+        padding: 9px 11px;
+        font-size: 10px;
+      }
+
+      .stats-grid {
+        gap: 9px;
+      }
+
+      .stat-card {
+        padding: 17px 10px;
+      }
+
+      .stat-number {
+        font-size: 29px;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-about {
+        grid-column: auto;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- TOP BAR -->
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="images/national-blue.png" alt="New Zealand National Party">
+      </a>
 
-<div class="topbar">
-    <div class="container topbar-inner">
-        <div>NEW ZEALAND NATIONAL PARTY</div>
-        <div>
-            <a href="index.html">Home</a>
-            <a href="team.html">Our Team</a>
-        </div>
-    </div>
-</div>
-
-<!-- HEADER -->
-
-<header>
-<div class="container header-inner">
-
-    <a href="index.html" class="brand">
-        <img src="images/national-blue.png" alt="National Party Logo">
-        <div class="brand-divider"></div>
-        <div class="brand-text">
-            New Zealand<br>
-            National Party
-        </div>
-    </a>
-
-    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation" aria-expanded="false">
         ☰
-    </button>
+      </button>
 
-    <nav id="navigation">
-        <a href="index.html">Home</a>
-        <a href="index.html#leader">Our Leader</a>
-        <a href="team.html" class="active">Our Team</a>
-        <a href="index.html#vision">Our Party</a>
-        <a href="policies.html">Policies</a>
-        <a href="news.html">News</a>
-        <a href="index.html#involved" class="nav-button">Get Involved</a>
-    </nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="team.html" class="active">Our Team</a></li>
+        <li><a href="policies.html">Our Policies</a></li>
+        <li><a href="news.html">Latest News</a></li>
+        <li><a href="index.html#join" class="nav-cta">Get Involved</a></li>
+      </ul>
+    </div>
+  </nav>
 
-</div>
-</header>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">New Zealand National Party</div>
+      <h1>Meet the National Team.</h1>
+      <p>
+        A team of parliamentary representatives, Cabinet Ministers and
+        candidates committed to serving New Zealand and delivering a
+        stronger future for our country.
+      </p>
 
-<!-- PAGE HERO -->
+      <div class="hero-meta">
+        <span class="hero-tag">Parliamentary Caucus</span>
+        <span class="hero-tag">Cabinet</span>
+        <span class="hero-tag">National Candidates</span>
+      </div>
+    </div>
+  </header>
 
-<div class="page-hero">
-<div class="container">
+  <main class="page-container">
 
-    <div class="hero-label">New Zealand National Party</div>
+    <!-- LEADER -->
+    <section class="leader-feature">
+      <div class="leader-photo">
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Bolger%2C_1992.jpg"
+          alt="Jim Bolger"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+        >
+        <div class="photo-fallback">JB</div>
+      </div>
 
-    <h1>Meet Our Team.</h1>
+      <div class="leader-content">
+        <div class="leader-label">The Right Honourable</div>
+        <h2>Sir Jim Bolger</h2>
+        <div class="leader-honours">GNZM · GCMG · CVO · KSM · GCStJ</div>
 
-    <p>
-        Meet the people who make up the National Party,
-        from our parliamentary leadership and caucus
-        to the candidates representing communities
-        throughout New Zealand.
-    </p>
+        <p>
+          Leader of the New Zealand National Party and Prime Minister.
+          Sir Jim leads the parliamentary team and serves as the head of
+          the Government.
+        </p>
 
-</div>
-</div>
+        <div class="leader-roles">
+          <span class="role-chip">Party Leader</span>
+          <span class="role-chip">Prime Minister</span>
+          <span class="role-chip">Minister of Finance</span>
+          <span class="role-chip">Chief Government Whip</span>
+        </div>
+      </div>
+    </section>
 
-<!-- PAGE NAVIGATION -->
+    <!-- STATISTICS -->
+    <section class="stats-grid" aria-label="Team statistics">
+      <div class="stat-card">
+        <div class="stat-number">24</div>
+        <div class="stat-label">Caucus Members</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">7</div>
+        <div class="stat-label">Listed Cabinet Ministers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Whip Positions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1</div>
+        <div class="stat-label">Party Candidate</div>
+      </div>
+    </section>
 
-<div class="page-nav">
-<div class="container page-nav-inner">
-    <a href="#leadership">Party Leadership</a>
-    <a href="#caucus">Parliamentary Caucus</a>
-    <a href="#candidates">Party Candidates</a>
-</div>
-</div>
+    <!-- CAUCUS DIRECTORY -->
+    <section class="directory" id="caucus">
 
-<!-- PARTY LEADER -->
+      <div class="directory-top">
+        <div class="section-heading">
+          <div class="eyebrow">The Parliamentary Team</div>
+          <h2>Our Caucus</h2>
+          <p>
+            Meet the National Party's parliamentary representatives,
+            including the Cabinet, party leadership and parliamentary whips.
+          </p>
+        </div>
+        <div class="result-count" id="resultCount">24 members</div>
+      </div>
 
-<section class="leader-section" id="leadership">
-<div class="container">
+      <!-- SEARCH -->
+      <div class="search-area">
+        <label class="search-label" for="memberSearch">Search the National team</label>
 
-    <div class="eyebrow">Party Leadership</div>
-    <h2 class="section-heading">The Leader of the National Party.</h2>
-    <p class="section-description">
-        Providing leadership and direction for the National Party
-        and its parliamentary team.
-    </p>
-    <div class="section-line"></div>
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+              type="search"
+              id="memberSearch"
+              placeholder="Search by name, electorate, portfolio, honour or position..."
+              autocomplete="off"
+            >
+          </div>
+          <button class="clear-btn" id="clearSearch">Clear Search</button>
+        </div>
 
-    <div class="leader-feature">
+        <div class="search-hint">
+          Try searching for "Finance", "Whip", "GNZM", "Health" or an electorate.
+        </div>
+      </div>
 
-        <div class="leader-photo">
-            <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Bolger%2C_1992.jpg"
+      <!-- FILTERS -->
+      <div class="filter-tabs" aria-label="Filter members">
+        <button class="filter-btn active" data-filter="all">All Members</button>
+        <button class="filter-btn" data-filter="cabinet">Cabinet</button>
+        <button class="filter-btn" data-filter="leadership">Leadership</button>
+        <button class="filter-btn" data-filter="whip">Whips</button>
+        <button class="filter-btn" data-filter="ordinary">Caucus Members</button>
+      </div>
+
+      <div class="member-grid" id="memberGrid">
+
+        <!-- 1 JIM BOLGER -->
+        <article class="member-card" data-category="cabinet leadership whip"
+          data-search="jim bolger finance public works labour energy infrastructure justice national security intelligence ministerial services chief government whip party leader prime minister taranaki king country gnzm gcmg cvo ksm gcstj">
+
+          <div class="member-top">
+            <div class="member-photo">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bolger%2C_1992.jpg"
                 alt="Jim Bolger"
-                onerror="this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Jim_Bolger.jpg'">
-        </div>
-
-        <div class="leader-information">
-
-            <div class="eyebrow">Party Leader</div>
-
-            <h2>Rt Hon Sir Jim Bolger</h2>
-
-            <div class="leader-position">
-                Leader of the National Party
+                onerror="this.parentElement.textContent='JB'">
             </div>
+            <div class="member-info">
+              <h3>Rt Hon Sir Jim Bolger</h3>
+              <div class="honours">GNZM · GCMG · CVO · KSM · GCStJ</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Taranaki-King Country</div>
+              <div class="member-tags">
+                <span class="tag leadership">Party Leader</span>
+                <span class="tag whip">Chief Whip</span>
+              </div>
+            </div>
+          </div>
 
-            <p>
-                The Right Honourable Sir Jim Bolger leads the
-                National Party, providing political leadership
-                and setting the direction of the party's
-                parliamentary programme.
+          <div class="member-body">
+            <div class="member-role">Prime Minister · Chief Government Whip</div>
+            <div class="portfolio-title">Ministerial Responsibilities</div>
+            <ul class="portfolio-list">
+              <li>Minister of Finance</li>
+              <li>Minister of Public Works</li>
+              <li>Minister of Labour</li>
+              <li>Minister of Energy</li>
+              <li>Minister of Infrastructure</li>
+              <li>Minister of Justice</li>
+              <li>Minister for National Security and Intelligence</li>
+              <li>Minister Responsible for Ministerial Services</li>
+            </ul>
+          </div>
+          <div class="member-footer">Party Leader · Prime Minister</div>
+        </article>
+
+        <!-- 2 KATIE NIMON -->
+        <article class="member-card" data-category="cabinet leadership"
+          data-search="katie nimon housing communities health regional development deputy leader east coast bays mnzm ksm">
+
+          <div class="member-top">
+            <div class="member-photo">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Katie_Nimon_2025_%28cropped%29.jpg"
+                alt="Katie Nimon"
+                onerror="this.parentElement.textContent='KN'">
+            </div>
+            <div class="member-info">
+              <h3>Hon Katie Nimon</h3>
+              <div class="honours">MNZM · KSM</div>
+              <div class="member-electorate"><strong>Electorate:</strong> East Coast Bays</div>
+              <div class="member-tags">
+                <span class="tag leadership">Deputy Leader</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Deputy Leader</div>
+            <div class="portfolio-title">Ministerial Responsibilities</div>
+            <ul class="portfolio-list">
+              <li>Minister of Housing</li>
+              <li>Minister of Communities</li>
+              <li>Minister of Health</li>
+              <li>Minister of Regional Development</li>
+            </ul>
+          </div>
+          <div class="member-footer">Deputy Party Leader</div>
+        </article>
+
+        <!-- 3 TODD MULLER -->
+        <article class="member-card" data-category="cabinet whip"
+          data-search="todd muller revenue corrections customs economic development senior whip mt maunganui gnzm kso lvo obe dsd rvm kt">
+
+          <div class="member-top">
+            <div class="member-photo">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Todd_Muller_2023_cropped.jpg"
+                alt="Todd Muller"
+                onerror="this.parentElement.textContent='TM'">
+            </div>
+            <div class="member-info">
+              <h3>Hon Sir Todd Muller</h3>
+              <div class="honours">GNZM · KSO · LVO · OBE · DSD · RVM · Kt</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Mt Maunganui</div>
+              <div class="member-tags">
+                <span class="tag whip">Senior Whip</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Senior Whip</div>
+            <div class="portfolio-title">Ministerial Responsibilities</div>
+            <ul class="portfolio-list">
+              <li>Minister of Revenue</li>
+              <li>Minister of Corrections</li>
+              <li>Minister of Customs</li>
+              <li>Minister of Economic Development</li>
+            </ul>
+          </div>
+          <div class="member-footer">Senior Whip</div>
+        </article>
+
+        <!-- 4 EMMA CHATTERTON -->
+        <article class="member-card" data-category="cabinet whip"
+          data-search="emma chatterton attorney general foreign affairs trade veterans resources commerce consumer affairs junior whip northcote cnzm nzam">
+
+          <div class="member-top">
+            <div class="member-photo">EC</div>
+            <div class="member-info">
+              <h3>Hon Emma Chatterton</h3>
+              <div class="honours">CNZM · NZAM</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Northcote</div>
+              <div class="member-tags">
+                <span class="tag whip">Junior Whip</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Junior Whip</div>
+            <div class="portfolio-title">Ministerial Responsibilities</div>
+            <ul class="portfolio-list">
+              <li>Attorney-General</li>
+              <li>Minister of Foreign Affairs and Trade</li>
+              <li>Minister of Veterans</li>
+              <li>Minister of Resources</li>
+              <li>Minister of Commerce and Consumer Affairs</li>
+            </ul>
+          </div>
+          <div class="member-footer">Junior Whip</div>
+        </article>
+
+        <!-- 5 NORMAN KIRK -->
+        <article class="member-card" data-category="cabinet"
+          data-search="norman kirk transport south island associate minister health tobacco associate minister justice alcohol waitaki">
+
+          <div class="member-top">
+            <div class="member-photo">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman_Kirk_Portrait.jpg"
+                alt="Norman Kirk"
+                onerror="this.parentElement.textContent='NK'">
+            </div>
+            <div class="member-info">
+              <h3>Hon Norman Kirk</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Waitaki</div>
+              <div class="member-tags"><span class="tag">Cabinet</span></div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <div class="portfolio-title">Ministerial Responsibilities</div>
+            <ul class="portfolio-list">
+              <li>Minister of Transport</li>
+              <li>Minister of the South Island</li>
+              <li>Associate Minister of Health (Tobacco)</li>
+              <li>Associate Minister of Justice (Alcohol)</li>
+            </ul>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 6 CHRIS BISHOP -->
+        <article class="member-card" data-category="cabinet"
+          data-search="chris bishop police science innovation technology environment local government hutt south">
+
+          <div class="member-top">
+            <div class="member-photo">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chris_Bishop_%28cropped%29.jpg"
+                alt="Chris Bishop"
+                onerror="this.parentElement.textContent='CB'">
+            </div>
+            <div class="member-info">
+              <h3>Hon Chris Bishop</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Hutt South</div>
+              <div class="member-tags"><span class="tag">Cabinet</span></div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <div class="portfolio-title">Ministerial Responsibilities</div>
+            <ul class="portfolio-list">
+              <li>Minister of Police</li>
+              <li>Minister of Science, Innovation and Technology</li>
+              <li>Minister of Environment</li>
+              <li>Minister of Local Government</li>
+            </ul>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 7 PAMELA CASSIDY -->
+        <article class="member-card" data-category="cabinet"
+          data-search="pamela cassidy education public service small business primary industries selwyn">
+
+          <div class="member-top">
+            <div class="member-photo">PC</div>
+            <div class="member-info">
+              <h3>Hon Pamela Cassidy</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Selwyn</div>
+              <div class="member-tags"><span class="tag">Cabinet</span></div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <div class="portfolio-title">Ministerial Responsibilities</div>
+            <ul class="portfolio-list">
+              <li>Minister of Education</li>
+              <li>Minister of Public Service</li>
+              <li>Minister of Small Business</li>
+              <li>Minister of Primary Industries</li>
+            </ul>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 8 BARBARA EDMONDS -->
+        <article class="member-card" data-category="ordinary"
+          data-search="barbara edmonds rangitata">
+
+          <div class="member-top">
+            <div class="member-photo">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Barbara_Edmonds_%28cropped%29.jpg"
+                alt="Barbara Edmonds"
+                onerror="this.parentElement.textContent='BE'">
+            </div>
+            <div class="member-info">
+              <h3>Hon Barbara Edmonds</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Rangitata</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <div class="portfolio-title">Cabinet Responsibilities</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 9 PW BOTHA -->
+        <article class="member-card" data-category="ordinary"
+          data-search="pw botha cnzm mvo ksm invercargill">
+
+          <div class="member-top">
+            <div class="member-photo">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/PW_Botha_1963.jpg"
+                alt="PW Botha"
+                onerror="this.parentElement.textContent='PB'">
+            </div>
+            <div class="member-info">
+              <h3>Hon PW Botha</h3>
+              <div class="honours">CNZM · MVO · KSM</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Invercargill</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <div class="portfolio-title">Cabinet Responsibilities</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 10 DICK HUIA -->
+        <article class="member-card" data-category="ordinary"
+          data-search="dick huia christchurch east">
+
+          <div class="member-top">
+            <div class="member-photo">DH</div>
+            <div class="member-info">
+              <h3>Dick Huia</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Christchurch East</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 11 BRIAN TAMAKI -->
+        <article class="member-card" data-category="ordinary"
+          data-search="brian tamaki nzam taieri">
+
+          <div class="member-top">
+            <div class="member-photo">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brian_Tamaki_in_August_2022_on_The_Platform_%28cropped%29.jpg"
+                alt="Brian Tamaki"
+                onerror="this.parentElement.textContent='BT'">
+            </div>
+            <div class="member-info">
+              <h3>Brian Tamaki</h3>
+              <div class="honours">NZAM</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Taieri</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 12 MARK MITCHELL -->
+        <article class="member-card" data-category="ordinary"
+          data-search="mark mitchell whangaparoa">
+
+          <div class="member-top">
+            <div class="member-photo">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mark_Mitchell_%28cropped%29.png"
+                alt="Mark Mitchell"
+                onerror="this.parentElement.textContent='MM'">
+            </div>
+            <div class="member-info">
+              <h3>Mark Mitchell</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Whangaparoa</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 13 PHILIP HAMILTON -->
+        <article class="member-card" data-category="ordinary"
+          data-search="philip hamilton hamilton east">
+
+          <div class="member-top">
+            <div class="member-photo">PH</div>
+            <div class="member-info">
+              <h3>Philip Hamilton</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Hamilton East</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 15 THERESA MAY -->
+        <article class="member-card" data-category="ordinary"
+          data-search="theresa may pakuranga">
+
+          <div class="member-top">
+            <div class="member-photo">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Theresa_May_%282015%29.jpg"
+                alt="Theresa May"
+                onerror="this.parentElement.textContent='TM'">
+            </div>
+            <div class="member-info">
+              <h3>Theresa May</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Pakuranga</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 16 MICHAEL MAXWELL -->
+        <article class="member-card" data-category="ordinary"
+          data-search="dr michael maxwell list">
+
+          <div class="member-top">
+            <div class="member-photo">MX</div>
+            <div class="member-info">
+              <h3>Dr Michael Maxwell</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> List</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 17 JENNIE KIM -->
+        <article class="member-card" data-category="ordinary"
+          data-search="jennie kim kapiti">
+
+          <div class="member-top">
+            <div class="member-photo">JK</div>
+            <div class="member-info">
+              <h3>Jennie Kim</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Kapiti</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 18 CANDACE KINSER -->
+        <article class="member-card" data-category="ordinary"
+          data-search="candace kinser botany">
+
+          <div class="member-top">
+            <div class="member-photo">CK</div>
+            <div class="member-info">
+              <h3>Candace Kinser</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Botany</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 19 NICOLA WILLIS -->
+        <article class="member-card" data-category="ordinary"
+          data-search="nicola willis glendene">
+
+          <div class="member-top">
+            <div class="member-photo">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nicola_Willis_2023_%28cropped%29.png"
+                alt="Nicola Willis"
+                onerror="this.parentElement.textContent='NW'">
+            </div>
+            <div class="member-info">
+              <h3>Nicola Willis</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Glendene</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 20 DANIELLE SMITH -->
+        <article class="member-card" data-category="ordinary"
+          data-search="danielle smith wigram">
+
+          <div class="member-top">
+            <div class="member-photo">DS</div>
+            <div class="member-info">
+              <h3>Danielle Smith</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Wigram</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 21 HUBERT SMIELECKI -->
+        <article class="member-card" data-category="ordinary"
+          data-search="hubert j smielecki manurewa">
+
+          <div class="member-top">
+            <div class="member-photo">HS</div>
+            <div class="member-info">
+              <h3>Hubert J. Smielecki</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Manurewa</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 22 JOHN UNDERWOOD -->
+        <article class="member-card" data-category="ordinary"
+          data-search="john f underwood upper harbour">
+
+          <div class="member-top">
+            <div class="member-photo">JU</div>
+            <div class="member-info">
+              <h3>John F. Underwood</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Upper Harbour</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 23 MICHAEL KNOWLES -->
+        <article class="member-card" data-category="ordinary"
+          data-search="michael knowles takanini">
+
+          <div class="member-top">
+            <div class="member-photo">MK</div>
+            <div class="member-info">
+              <h3>Michael Knowles</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Takanini</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+        <!-- 24 FINN MASON -->
+        <article class="member-card" data-category="ordinary"
+          data-search="finn mason coromandel">
+
+          <div class="member-top">
+            <div class="member-photo">FM</div>
+            <div class="member-info">
+              <h3>Finn Mason</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Coromandel</div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">Caucus Member</div>
+            <p class="no-portfolio">No ministerial portfolio listed in the party list.</p>
+          </div>
+          <div class="member-footer">National Party Caucus</div>
+        </article>
+
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <h3>No members found</h3>
+        <p>Try another search term or select a different filter.</p>
+      </div>
+    </section>
+
+    <!-- CANDIDATES -->
+    <section class="candidate-section" id="candidates">
+      <div class="section-heading">
+        <div class="eyebrow">The Next Generation</div>
+        <h2>Our Candidates</h2>
+      </div>
+
+      <p class="candidate-intro">
+        National candidates represent the party in electorates across
+        New Zealand, taking our message to communities and local voters.
+      </p>
+
+      <div class="search-area">
+        <label class="search-label" for="candidateSearch">Search candidates</label>
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="search" id="candidateSearch"
+              placeholder="Search by candidate name or electorate..."
+              autocomplete="off">
+          </div>
+          <button class="clear-btn" id="clearCandidateSearch">Clear Search</button>
+        </div>
+      </div>
+
+      <div class="member-grid" id="candidateGrid">
+        <article class="member-card candidate-card"
+          data-search="catherine webb southland party candidate">
+
+          <div class="member-top">
+            <div class="member-photo">CW</div>
+            <div class="member-info">
+              <h3>Catherine Webb</h3>
+              <div class="honours">No honours listed</div>
+              <div class="member-electorate"><strong>Electorate:</strong> Southland</div>
+              <div class="member-tags">
+                <span class="tag candidate">Party Candidate</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="member-body">
+            <div class="member-role">National Party Candidate</div>
+            <p class="no-portfolio">
+              Representing the National Party in the Southland electorate.
             </p>
-
-            <p>
-                Working alongside the parliamentary caucus,
-                the Leader is responsible for guiding the party's
-                policy direction, parliamentary strategy and
-                wider political organisation.
-            </p>
-
-            <div class="electorate">
-                ELECTORATE: TARANAKI-KING COUNTRY
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-</section>
-
-<!-- PARLIAMENTARY CAUCUS -->
-
-<section class="caucus-section" id="caucus">
-<div class="container">
-
-    <div class="directory-header">
-
-        <div>
-            <div class="eyebrow">Our Parliamentary Team</div>
-            <h2 class="section-heading">National Party Caucus.</h2>
-            <p class="section-description">
-                The Members of Parliament representing the
-                National Party in the House of Representatives.
-            </p>
-            <div class="section-line"></div>
-        </div>
-
-        <div class="member-count">23 CAUCUS MEMBERS</div>
-
-    </div>
-
-    <div class="member-grid">
-
-        <!-- 1 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bolger%2C_1992.jpg"
-                     alt="Jim Bolger"
-                     onerror="this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Jim_Bolger.jpg'">
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Jim Bolger</h3>
-                <div class="member-role">Party Leader / Prime Minister</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Taranaki-King Country</div>
-            </div>
+          </div>
+          <div class="member-footer">Southland · National Party Candidate</div>
         </article>
-
-        <!-- 2 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">KN</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Katie Nimon</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> East Coast Bays</div>
-            </div>
-        </article>
-
-        <!-- 3 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Todd_Muller_2023_cropped.jpg"
-                     alt="Todd Muller">
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Todd Muller</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Mt Maunganui</div>
-            </div>
-        </article>
-
-        <!-- 4 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">EC</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Emma Chatterton</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Northcote</div>
-            </div>
-        </article>
-
-        <!-- 5 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman_Kirk_Portrait.jpg"
-                     alt="Norman Kirk">
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Norman Kirk</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Waitaki</div>
-            </div>
-        </article>
-
-        <!-- 6 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chris_Bishop_%28cropped%29.jpg"
-                     alt="Chris Bishop">
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Chris Bishop</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Hutt South</div>
-            </div>
-        </article>
-
-        <!-- 7 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">PC</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Pamela Cassidy</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Selwyn</div>
-            </div>
-        </article>
-
-        <!-- 8 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Barbara_Edmonds_%28cropped%29.jpg"
-                     alt="Barbara Edmonds">
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Barbara Edmonds</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Rangitata</div>
-            </div>
-        </article>
-
-        <!-- 9 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/PW_Botha_1963.jpg"
-                     alt="PW Botha">
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">PW Botha</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Invercargill</div>
-            </div>
-        </article>
-
-        <!-- 10 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">DH</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Dick Huia</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Christchurch East</div>
-            </div>
-        </article>
-
-        <!-- 11 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brian_Tamaki_in_August_2022_on_The_Platform_%28cropped%29.jpg"
-                     alt="Brian Tamaki">
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Brian Tamaki</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Taieri</div>
-            </div>
-        </article>
-
-        <!-- 12 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mark_Mitchell_%28cropped%29.png"
-                     alt="Mark Mitchell">
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Mark Mitchell</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Whangaparaoa</div>
-            </div>
-        </article>
-
-        <!-- 13 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">PH</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Philip Hamilton</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Hamilton East</div>
-            </div>
-        </article>
-
-        <!-- 14 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Theresa_May_%282015%29.jpg"
-                     alt="Theresa May">
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Theresa May</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Pakuranga</div>
-            </div>
-        </article>
-
-        <!-- 15 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">MM</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Michael Maxwell</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Position:</strong> List MP</div>
-            </div>
-        </article>
-
-        <!-- 16 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">JK</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Jennie Kim</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Kapiti</div>
-            </div>
-        </article>
-
-        <!-- 17 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">CK</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Candace Kinser</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Botany</div>
-            </div>
-        </article>
-
-        <!-- 18 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nicola_Willis_2023_%28cropped%29.png"
-                     alt="Nicola Willis">
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Nicola Willis</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Glendene</div>
-            </div>
-        </article>
-
-        <!-- 19 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">DS</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Danielle Smith</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Wigram</div>
-            </div>
-        </article>
-
-        <!-- 20 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">HS</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Hubert J. Smielecki</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Manurewa</div>
-            </div>
-        </article>
-
-        <!-- 21 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">JU</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">John F. Underwood</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Upper Harbour</div>
-            </div>
-        </article>
-
-        <!-- 22 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">MK</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Michael Knowles</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Takanini</div>
-            </div>
-        </article>
-
-        <!-- 23 -->
-
-        <article class="member-card">
-            <div class="member-photo">
-                <div class="initials">FM</div>
-            </div>
-            <div class="member-details">
-                <h3 class="member-name">Finn Mason</h3>
-                <div class="member-role">Caucus Member</div>
-                <div class="member-electorate"><strong>Electorate:</strong> Coromandel</div>
-            </div>
-        </article>
-
-    </div>
-
-</div>
-</section>
-
-<!-- PARTY CANDIDATES -->
-
-<section class="candidates-section" id="candidates">
-<div class="container">
-
-    <div class="eyebrow">Representing New Zealand</div>
-
-    <h2 class="section-heading">Our Party Candidates.</h2>
-
-    <p class="section-description">
-        The National Party candidates standing in electorates
-        throughout New Zealand.
-    </p>
-
-    <div class="section-line"></div>
-
-    <div class="candidate-grid">
-
-        <article class="candidate-card">
-
-            <div class="candidate-photo">
-                <div class="initials">CW</div>
-            </div>
-
-            <div class="candidate-details">
-                <h3>Catherine Webb</h3>
-                <div class="role">National Party Candidate</div>
-                <p>Electorate: Southland</p>
-            </div>
-
-        </article>
-
-    </div>
-
-</div>
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-<div class="container">
-
-    <div class="footer-grid">
-
-        <div class="footer-brand">
-            <img src="images/national-white.png" alt="National Party Logo">
-            <p>
-                New Zealand National Party.
-                Building a stronger future for New Zealand
-                through leadership, opportunity and enterprise.
-            </p>
-        </div>
-
-        <div class="footer-column">
-            <h4>The Party</h4>
-            <a href="index.html">Home</a>
-            <a href="index.html#leader">Our Leader</a>
-            <a href="team.html">Our Team</a>
-            <a href="index.html#vision">Our Vision</a>
-        </div>
-
-        <div class="footer-column">
-            <h4>Our People</h4>
-            <a href="#leadership">Party Leader</a>
-            <a href="#caucus">Our Caucus</a>
-            <a href="#candidates">Our Candidates</a>
-        </div>
-
-        <div class="footer-column">
-            <h4>Information</h4>
-            <a href="policies.html">Policies</a>
-            <a href="news.html">Latest News</a>
-            <a href="index.html#involved">Get Involved</a>
-        </div>
+      </div>
+
+      <div class="empty-state" id="candidateEmpty">
+        <h3>No candidates found</h3>
+        <p>Try searching for another name or electorate.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+
+      <div class="footer-about">
+        <img src="images/national-white.png"
+          alt="New Zealand National Party"
+          class="footer-logo">
+        <p>
+          The New Zealand National Party is committed to building a
+          stronger economy, creating opportunities and delivering a
+          better future for all New Zealanders.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="team.html">Our Team</a>
+        <a href="team.html#caucus">Parliamentary Caucus</a>
+        <a href="team.html#candidates">Our Candidates</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Discover</h4>
+        <a href="policies.html">Our Policies</a>
+        <a href="news.html">Latest News</a>
+        <a href="index.html#join">Get Involved</a>
+      </div>
 
     </div>
 
     <div class="footer-bottom">
-        <div>© New Zealand National Party. All rights reserved.</div>
-        <div>New Zealand</div>
+      <span>© New Zealand National Party. All rights reserved.</span>
+      <span>Building a stronger New Zealand.</span>
     </div>
+  </footer>
 
-</div>
-</footer>
+  <script>
+    // MOBILE NAVIGATION
 
-<script>
-function toggleMenu() {
-    document.getElementById("navigation")
-        .classList.toggle("active");
-}
+    const mobileToggle = document.getElementById("mobileToggle");
+    const navLinks = document.getElementById("navLinks");
 
-document.querySelectorAll("#navigation a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("navigation")
-            .classList.remove("active");
+    mobileToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      mobileToggle.setAttribute("aria-expanded", String(isOpen));
+      mobileToggle.textContent = isOpen ? "✕" : "☰";
     });
-});
-</script>
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        mobileToggle.setAttribute("aria-expanded", "false");
+        mobileToggle.textContent = "☰";
+      });
+    });
+
+    // CAUCUS SEARCH AND FILTERING
+
+    const memberSearch = document.getElementById("memberSearch");
+    const memberCards = Array.from(
+      document.querySelectorAll("#memberGrid .member-card")
+    );
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+
+    let currentFilter = "all";
+
+    function filterMembers() {
+      const query = memberSearch.value.trim().toLowerCase();
+      let visible = 0;
+
+      memberCards.forEach(card => {
+        const text = (
+          card.innerText + " " + card.dataset.search
+        ).toLowerCase();
+
+        const categories = card.dataset.category || "";
+        const matchesSearch = text.includes(query);
+
+        let matchesFilter = true;
+
+        if (currentFilter === "cabinet") {
+          matchesFilter = categories.includes("cabinet");
+        } else if (currentFilter === "leadership") {
+          matchesFilter = categories.includes("leadership");
+        } else if (currentFilter === "whip") {
+          matchesFilter = categories.includes("whip");
+        } else if (currentFilter === "ordinary") {
+          matchesFilter = categories.includes("ordinary");
+        }
+
+        const show = matchesSearch && matchesFilter;
+
+        card.style.display = show ? "flex" : "none";
+
+        if (show) visible++;
+      });
+
+      resultCount.textContent =
+        visible + (visible === 1 ? " member" : " members");
+
+      emptyState.style.display = visible === 0 ? "block" : "none";
+    }
+
+    memberSearch.addEventListener("input", filterMembers);
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        currentFilter = button.dataset.filter;
+        filterMembers();
+      });
+    });
+
+    document.getElementById("clearSearch").addEventListener("click", () => {
+      memberSearch.value = "";
+      currentFilter = "all";
+
+      filterButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === "all");
+      });
+
+      filterMembers();
+      memberSearch.focus();
+    });
+
+    // CANDIDATE SEARCH
+
+    const candidateSearch = document.getElementById("candidateSearch");
+    const candidateCards = Array.from(
+      document.querySelectorAll("#candidateGrid .member-card")
+    );
+    const candidateEmpty = document.getElementById("candidateEmpty");
+
+    function filterCandidates() {
+      const query = candidateSearch.value.trim().toLowerCase();
+      let visible = 0;
+
+      candidateCards.forEach(card => {
+        const text = (
+          card.innerText + " " + card.dataset.search
+        ).toLowerCase();
+
+        const show = text.includes(query);
+        card.style.display = show ? "flex" : "none";
+
+        if (show) visible++;
+      });
+
+      candidateEmpty.style.display = visible === 0 ? "block" : "none";
+    }
+
+    candidateSearch.addEventListener("input", filterCandidates);
+
+    document.getElementById("clearCandidateSearch").addEventListener("click", () => {
+      candidateSearch.value = "";
+      filterCandidates();
+      candidateSearch.focus();
+    });
+
+    // INITIAL DIRECTORY STATE
+
+    filterMembers();
+    filterCandidates();
+  </script>
 
 </body>
 </html>
